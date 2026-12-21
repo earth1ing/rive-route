@@ -14,6 +14,7 @@
             text-align: center;
             padding: 40px 16px;
             margin: 0;
+            overflow-x: clip;
         }
         .page-column {
             max-width: 800px;
@@ -119,7 +120,7 @@
         .track-line {
             margin: 0;
             font-size: 18px;
-            line-height: 18px;
+            line-height: 1.35;
             color: #F1F2F5;
         }
         .waypoints-block {
@@ -132,7 +133,7 @@
         .waypoints-title {
             margin: 0;
             font-size: 18px;
-            line-height: 18px;
+            line-height: 1.35;
             color: #F1F2F5;
         }
         .waypoints-list {
@@ -194,35 +195,41 @@
         }
         .settings-grid {
             display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            gap: 12px 16px;
             flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px 32px;
             width: 100%;
             margin: 12px 0;
             text-align: left;
         }
         .setting-field {
+            flex: 1 1 220px;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             gap: 6px;
-            width: 100%;
-            max-width: 188px;
             font-size: 13px;
             color: #d1d5db;
         }
+        .setting-field > span {
+            padding-left: 16px;
+        }
         .setting-field input {
             width: 100%;
-            max-width: 188px;
             box-sizing: border-box;
-            background: #242424;
+            background: transparent;
             color: #fff;
-            border: 1px solid #444;
-            border-radius: 8px;
-            padding: 8px 10px;
-            font-size: 14px;
+            border: 2px solid #28343D;
+            border-radius: 20px;
+            height: 56px;
+            padding: 0 24px;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 19px;
+            letter-spacing: 0;
             font-family: inherit;
-            transition: border-color 0.15s ease;
+            transition: filter 0.15s ease, border-color 0.15s ease;
         }
         .setting-field input[type="number"]::-webkit-outer-spin-button,
         .setting-field input[type="number"]::-webkit-inner-spin-button {
@@ -233,7 +240,11 @@
             -moz-appearance: textfield;
             appearance: textfield;
         }
-        .setting-field input:focus {
+        .setting-field input:hover {
+            filter: brightness(1.08);
+        }
+        .setting-field input:focus,
+        .setting-field input:focus-visible {
             outline: none;
             border-color: #00A8D6;
         }
@@ -241,49 +252,44 @@
             position: relative;
             display: grid;
             grid-template-columns: 1fr 1fr;
+            gap: 0;
             width: 100%;
-            max-width: 210px;
+            max-width: none;
+            height: 56px;
             padding: 3px;
             box-sizing: border-box;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 12px;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: transparent;
+            border: 2px solid #28343D;
+            border-radius: 20px;
         }
         .segmented-thumb {
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            width: calc(50% - 3px);
-            height: calc(100% - 6px);
-            border-radius: 9px;
-            background: rgba(255, 255, 255, 0.18);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-            transform: translateX(0%);
-            transition: transform 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
-            pointer-events: none;
-        }
-        .segmented-control[data-active-index="1"] .segmented-thumb {
-            transform: translateX(100%);
+            display: none;
         }
         .segmented-option {
             position: relative;
             z-index: 1;
+            width: auto;
+            max-width: none;
+            min-width: 0;
             margin: 0;
-            padding: 0 10px;
-            height: 30px;
-            min-height: 30px;
-            border-radius: 9px;
+            padding: 0 24px;
+            height: 100%;
+            border-radius: 17px;
             background: transparent;
             border: none;
             color: #9ca3af;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 18px;
+            font-weight: 400;
             line-height: 1;
-            letter-spacing: -0.01em;
-            transition: color 0.18s ease;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            transition: color 0.18s ease, filter 0.15s ease, background 0.18s ease;
         }
+        .segmented-option[aria-checked="true"] {
+            color: #fff;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.15) 100%), #28343D;
+        }
+
         .segmented-option:hover:not(:disabled) {
             filter: none;
             color: #e5e7eb;
@@ -362,9 +368,7 @@
         /* Map box is 800x800 centered inside 1000x1050 canvas (100px inset on each side) */
         .map-overlay-controls {
             position: absolute;
-            left: 0;
-            width: 800px;
-            height: 800px;
+            inset: 0;
             z-index: 20;
             pointer-events: none;
         }
@@ -374,8 +378,8 @@
             bottom: 24px;
             margin: 0;
             pointer-events: auto;
-            width: 44px;
-            height: 44px;
+            width: 56px;
+            height: 56px;
             padding: 0;
             display: inline-flex;
             align-items: center;
@@ -400,16 +404,31 @@
             fill: currentColor;
         }
         @media (max-width: 1000px) {
-            canvas {
-                width: 100vw;
+            h1 {
+                margin-bottom: 32px;
             }
-            .map-overlay-controls {
-                width: 100vw;
-                height: 100vw;
+            #routeSettingsPanel {
+                margin-bottom: 36px;
+            }
+            #stepStats {
+                margin-bottom: 64px;
+            }
+            .photo-action-col + .photo-action-col {
+                margin-top: 20px;
+            }
+            .setting-field > span {
+                padding-left: 8px;
+            }
+            .segmented-option {
+                padding: 0 12px;
+                font-size: 16px;
+            }
+            canvas {
+                width: 125%;
             }
             .map-overlay-controls button {
-                left: 9vw;
-                bottom: 15vw;
+                left: 16px;
+                bottom: 16px;
             }
         }
         #statusMessage {
