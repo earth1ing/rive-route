@@ -37,6 +37,9 @@
         #stepGpx .btn-file {
             margin: 0;
         }
+        #stepGpx .btn-file + .btn-file {
+            margin-top: 32px;
+        }
         #routeSettingsPanel {
             position: relative;
             width: 100%;
@@ -67,6 +70,7 @@
             justify-content: center;
             background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.15) 100%), #28343D;
             color: #fff;
+            text-decoration: none;
             border: none;
             border-radius: 20px;
             width: 400px;
@@ -446,8 +450,9 @@
         <!-- Step 1: Upload GPX -->
         <div id="stepGpx" class="panel">
             <p>Select a GPX file to build your route</p>
-            <label class="btn-file secondary" for="gpxInput">Upload GPX</label>
             <input id="gpxInput" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml">
+            <label class="btn-file secondary" for="gpxInput">Upload GPX</label>
+            <a class="btn-file secondary" href="./Assets.zip" download="Assets.zip">Download test files</a>
         </div>
 
         <!-- Step 2: Parsing progress -->
