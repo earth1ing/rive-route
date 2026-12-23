@@ -32,6 +32,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
+            min-height: calc(100dvh - 220px);
             width: 100%;
         }
         #stepGpx .btn-file {
@@ -73,7 +75,8 @@
             text-decoration: none;
             border: none;
             border-radius: 20px;
-            width: 400px;
+            width: 480px;
+            min-width: 480px;
             max-width: 100%;
             height: 56px;
             padding: 0 24px;
@@ -92,6 +95,10 @@
             background: #2b2b2b;
             color: #6b7280;
             cursor: not-allowed;
+        }
+        button.primary, .btn-file.primary {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.15) 100%), #3999CB;
+            color: #fff;
         }
         button.secondary, .btn-file.secondary {
             background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.15) 100%), #28343D;
@@ -184,7 +191,8 @@
         .photo-action-col button,
         .route-action-col .btn-file,
         .route-action-col button {
-            width: 400px;
+            width: 480px;
+            min-width: 480px;
             max-width: 100%;
             margin: 0;
         }
@@ -273,8 +281,8 @@
             position: relative;
             z-index: 1;
             width: auto;
-            max-width: none;
             min-width: 0;
+            max-width: none;
             margin: 0;
             padding: 0 24px;
             height: 100%;
@@ -293,13 +301,9 @@
             color: #fff;
             background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.15) 100%), #28343D;
         }
-
         .segmented-option:hover:not(:disabled) {
             filter: none;
             color: #e5e7eb;
-        }
-        .segmented-option[aria-checked="true"] {
-            color: #fff;
         }
         .segmented-option:focus-visible {
             outline: 2px solid #00A8D6;
@@ -341,18 +345,10 @@
             animation: circleTrim 1s linear 2 forwards;
         }
         @keyframes circleTrim {
-            0% {
-                stroke-dashoffset: 100;
-            }
-            50% {
-                stroke-dashoffset: 0;
-            }
-            50.001% {
-                stroke-dashoffset: 0;
-            }
-            100% {
-                stroke-dashoffset: -100;
-            }
+            0% { stroke-dashoffset: 100; }
+            50% { stroke-dashoffset: 0; }
+            50.001% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -100; }
         }
         canvas {
             position: absolute;
@@ -369,7 +365,6 @@
             opacity: 0;
             transition: opacity 0.3s ease;
         }
-        /* Map box is 800x800 centered inside 1000x1050 canvas (100px inset on each side) */
         .map-overlay-controls {
             position: absolute;
             inset: 0;
@@ -383,6 +378,7 @@
             margin: 0;
             pointer-events: auto;
             width: 56px;
+            min-width: 56px;
             height: 56px;
             padding: 0;
             display: inline-flex;
@@ -408,28 +404,29 @@
             fill: currentColor;
         }
         @media (max-width: 1000px) {
-            h1 {
-                margin-bottom: 32px;
+            h1 { margin-bottom: 32px; }
+            #stepGpx { min-height: auto; }
+            button, .btn-file,
+            .photo-action-col .btn-file,
+            .photo-action-col button,
+            .route-action-col .btn-file,
+            .route-action-col button {
+                min-width: 0;
+                width: 100%;
             }
-            #routeSettingsPanel {
-                margin-bottom: 36px;
+            .map-overlay-controls button {
+                width: 56px;
+                min-width: 56px;
             }
-            #stepStats {
-                margin-bottom: 64px;
-            }
-            .photo-action-col + .photo-action-col {
-                margin-top: 20px;
-            }
-            .setting-field > span {
-                padding-left: 8px;
-            }
+            #routeSettingsPanel { margin-bottom: 36px; }
+            #stepStats { margin-bottom: 64px; }
+            .photo-action-col + .photo-action-col { margin-top: 20px; }
+            .setting-field > span { padding-left: 8px; }
             .segmented-option {
                 padding: 0 12px;
                 font-size: 16px;
             }
-            canvas {
-                width: 125%;
-            }
+            canvas { width: 125%; }
             .map-overlay-controls button {
                 left: 16px;
                 bottom: 16px;
@@ -451,7 +448,7 @@
         <div id="stepGpx" class="panel">
             <p>Select a GPX file to build your route</p>
             <input id="gpxInput" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml">
-            <label class="btn-file secondary" for="gpxInput">Upload GPX</label>
+            <label class="btn-file primary" for="gpxInput">Upload GPX</label>
             <a class="btn-file secondary" href="./Assets.zip" download="Assets.zip">Download test files</a>
         </div>
 
@@ -463,7 +460,7 @@
             </div>
         </div>
 
-        <!-- Step 3: Rive runtime (shown immediately after GPX parsing) -->
+        <!-- Step 3: Rive runtime -->
         <div id="riveContainer" class="hidden">
             <div id="riveLoader" class="route-loader" aria-hidden="true">
                 <svg viewBox="0 0 40 40">
@@ -481,7 +478,7 @@
             </div>
         </div>
 
-        <!-- Route parameters (below player, revealed after 3s) -->
+        <!-- Route parameters -->
         <div id="routeSettingsPanel" class="hidden">
             <div class="settings-grid">
                 <div class="setting-field">
@@ -503,7 +500,7 @@
             </div>
         </div>
 
-        <!-- Route stats, waypoint photos & actions (below settings panel, revealed after 3s) -->
+        <!-- Route stats, waypoint photos & actions -->
         <div id="stepStats" class="panel hidden">
             <div class="route-summary">
                 <p class="track-line">
@@ -513,7 +510,7 @@
                     <p class="waypoints-title"><strong id="statWaypointsCount">3</strong> waypoints found</p>
                     <div id="waypointsChips" class="waypoints-list"><span class="wpt-chip">Start</span><span class="wpt-chip">Water station</span><span class="wpt-chip">Finish</span></div>
                     <div class="photo-action-col">
-                        <label id="photosBtnLabel" class="btn-file secondary" for="photosInput">Upload image set</label>
+                        <label id="photosBtnLabel" class="btn-file primary" for="photosInput">Upload image set</label>
                         <input id="photosInput" type="file" accept="image/*" multiple="">
                         <div class="photo-hint">Use the same names as waypoints</div>
                     </div>
@@ -539,7 +536,6 @@
         const MAP_HEIGHT = 800;
         const MAP_PADDING = 100;
 
-        // GPS noise filter hardcoded at 50/100 -> 0.50 rad (50 / 100 * 1.0 rad)
         const GPS_NOISE_LEVEL = 50;
         const GPS_NOISE_MIN_ANGLE_RAD = (GPS_NOISE_LEVEL / 100) * 1.0;
 
@@ -979,7 +975,8 @@
         function resetPhotoStepControls() {
             const btnLabel = document.getElementById('photosBtnLabel');
             btnLabel.textContent = 'Upload image set';
-            btnLabel.classList.add('secondary');
+            btnLabel.classList.remove('secondary');
+            btnLabel.classList.add('primary');
         }
 
         function collectPhotosByName(route) {
@@ -1206,8 +1203,10 @@
                 );
 
                 renderWaypointsChips(preparedRoute.wpts, matchedNames);
-                document.getElementById('photosBtnLabel').textContent = 'Re-upload image set';
-                document.getElementById('photosBtnLabel').classList.add('secondary');
+                const photosBtnLabel = document.getElementById('photosBtnLabel');
+                photosBtnLabel.textContent = 'Re-upload image set';
+                photosBtnLabel.classList.remove('primary');
+                photosBtnLabel.classList.add('secondary');
 
                 if (!syncRouteToRiveViewModel()) {
                     launchRive();
