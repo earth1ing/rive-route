@@ -108,6 +108,11 @@
             color: #6b7280;
             cursor: not-allowed;
         }
+        button.primary, .btn-file.primary {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.15) 100%), #3999CB;
+            color: #fff;
+        }
+
         button.secondary, .btn-file.secondary {
             background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.15) 100%), #28343D;
         }
@@ -469,7 +474,7 @@
         <div id="stepGpx" class="panel">
             <p>Select a GPX file to build your route</p>
             <input id="gpxInput" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml">
-            <label class="btn-file secondary" for="gpxInput">Upload GPX</label>
+            <label class="btn-file primary" for="gpxInput">Upload GPX</label>
             <a class="btn-file secondary" href="./Assets.zip" download="Assets.zip">Download test files</a>
         </div>
 
@@ -531,7 +536,7 @@
                     <p class="waypoints-title"><strong id="statWaypointsCount">3</strong> waypoints found</p>
                     <div id="waypointsChips" class="waypoints-list"><span class="wpt-chip">Start</span><span class="wpt-chip">Water station</span><span class="wpt-chip">Finish</span></div>
                     <div class="photo-action-col">
-                        <label id="photosBtnLabel" class="btn-file secondary" for="photosInput">Upload image set</label>
+                        <label id="photosBtnLabel" class="btn-file primary" for="photosInput">Upload image set</label>
                         <input id="photosInput" type="file" accept="image/*" multiple="">
                         <div class="photo-hint">Use the same names as waypoints</div>
                     </div>
@@ -999,7 +1004,8 @@
         function resetPhotoStepControls() {
             const btnLabel = document.getElementById('photosBtnLabel');
             btnLabel.textContent = 'Upload image set';
-            btnLabel.classList.add('secondary');
+            btnLabel.classList.remove('secondary');
+            btnLabel.classList.add('primary');
         }
 
         function collectPhotosByName(route) {
@@ -1226,8 +1232,10 @@
                 );
 
                 renderWaypointsChips(preparedRoute.wpts, matchedNames);
-                document.getElementById('photosBtnLabel').textContent = 'Re-upload image set';
-                document.getElementById('photosBtnLabel').classList.add('secondary');
+                const photosBtnLabel = document.getElementById('photosBtnLabel');
+                photosBtnLabel.textContent = 'Re-upload image set';
+                photosBtnLabel.classList.remove('primary');
+                photosBtnLabel.classList.add('secondary');
 
                 if (!syncRouteToRiveViewModel()) {
                     launchRive();
