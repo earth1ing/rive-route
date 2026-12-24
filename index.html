@@ -6,7 +6,9 @@
     <title>Rive Route Presentation</title>
     <script src="https://unpkg.com/@rive-app/canvas@latest"></script>
     <style>
-        h1 {margin-bottom: 56px;}
+        h1 {
+            margin: 0 0 56px;
+        }
         body {
             background: #1a1a1a;
             color: #fff;
@@ -14,11 +16,24 @@
             text-align: center;
             padding: 40px 16px;
             margin: 0;
+            min-height: 100dvh;
+            box-sizing: border-box;
             overflow-x: clip;
         }
         .page-column {
+            width: 100%;
             max-width: 800px;
             margin: 0 auto;
+        }
+        .page-column.step-gpx-centered {
+            min-height: calc(100dvh - 80px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .page-column.step-gpx-centered h1 {
+            margin-bottom: 64px;
         }
         .panel {
             position: relative;
@@ -411,6 +426,9 @@
             h1 {
                 margin-bottom: 32px;
             }
+           .page-column.step-gpx-centered h1 {
+                margin-bottom: 64px;
+            }
             #routeSettingsPanel {
                 margin-bottom: 36px;
             }
@@ -768,8 +786,10 @@
         }
 
         function showTopStep(stepId) {
-            document.getElementById('stepGpx').classList.toggle('hidden', stepId !== 'stepGpx');
+            const isGpxStep = stepId === 'stepGpx';
+            document.getElementById('stepGpx').classList.toggle('hidden', !isGpxStep);
             document.getElementById('stepParsing').classList.toggle('hidden', stepId !== 'stepParsing');
+            document.querySelector('.page-column')?.classList.toggle('step-gpx-centered', isGpxStep);
         }
 
         function setProgress(barId, percent) {
